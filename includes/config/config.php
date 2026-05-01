@@ -81,8 +81,8 @@ function require_admin(): void {
  * sanitize($input) - Nettoie une entrée utilisateur (protection XSS)
  * htmlspecialchars convertit < > " & en entités HTML inoffensives
  */
-function sanitize(string $input): string {
-    return htmlspecialchars(trim($input), ENT_QUOTES, 'UTF-8');
+function sanitize(?string $input): string {
+    return htmlspecialchars(trim($input ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
 /**

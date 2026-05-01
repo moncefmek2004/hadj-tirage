@@ -287,9 +287,13 @@ if (tirageForm) {
             const d3 = new Date(dateTir.value);
             const now = new Date();
 
-            if (d1 < now) {
-                showError(dateDeb, "La date de début d'inscription doit être dans le futur.");
-                isValid = false;
+            // Check future date only on creation
+            const actionInput = document.querySelector('input[name="post_action"]');
+            if (actionInput && actionInput.value === 'creer') {
+                if (d1 < now) {
+                    showError(dateDeb, "La date de début d'inscription doit être dans le futur.");
+                    isValid = false;
+                }
             }
             if (d2 <= d1) {
                 showError(dateFin, "La date de fin doit être après la date de début.");

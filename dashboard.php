@@ -116,6 +116,34 @@ if ($current_page === 'inscription' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // ============================================================
+// TRAITEMENT : MODIFICATION DU PROFIL
+// ============================================================
+$form_errors = [];
+if ($current_page === 'modifier_profil' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $telephone      = trim($_POST['telephone'] ?? '');
+    $adresse        = trim($_POST['adresse'] ?? '');
+    
+    // Validation téléphone
+    $tel_clean = preg_replace('/[\s\-\(\)]/', '', $telephone);
+    if (!preg_match('/^(\+213|0)[0-9]{8,9}$/', $tel_clean)) {
+        $form_errors[] = "Numéro de téléphone invalide.";
+    }
+
+    if (empty($form_errors)) {
+        $stmt = $db->prepare("UPDATE users SET telephone = :tel, adresse = :adr WHERE id = :id");
+        if ($stmt->execute([':tel' => $telephone, ':adr' => $adresse, ':id' => $user_id])) {
+            set_flash('success', 'Votre profil a été mis à jour avec succès.');
+            // Update local user array so changes reflect immediately
+            $user['telephone'] = $telephone;
+            $user['adresse'] = $adresse;
+            redirect(BASE_URL . '/dashboard.php?page=profil');
+        } else {
+            $form_errors[] = "Erreur lors de la mise à jour.";
+        }
+    }
+}
+
+// ============================================================
 // RÉCUPÉRER LES DONNÉES SELON LA PAGE
 // ============================================================
 
@@ -264,10 +292,73 @@ $initiales = strtoupper(substr($user['prenom'], 0, 1) . substr($user['nom'], 0, 
                     foreach ($champs as $label => $val): ?>
                     <tr style="border-bottom:1px solid var(--gray-100);">
                         <td style="padding:12px;font-weight:600;color:var(--gray-800);width:180px;"><?= $label ?></td>
-                        <td style="padding:12px;"><?= sanitize($val) ?></td>
+                        <td style="padding:12px;"><?= $label === 'Statut compte' ? $val : sanitize($val) ?></td>
                     </tr>
                     <?php endforeach; ?>
                 </table>
+                <div style="margin-top: 24px; text-align: right;">
+                    <a href="?page=modifier_profil" class="btn btn-outline">✏️ Modifier mon profil</a>
+                </div>
+            </div>
+        </div>
+
+        <?php
+        // ==================== PAGE : MODIFIER PROFIL ====================
+        elseif ($current_page === 'modifier_profil'): ?>
+
+        <div class="card">
+            <div class="card-header"><h2>Modifier mon Profil</h2></div>
+            <div class="card-body">
+                <?php if (!empty($form_errors)): ?>
+                    <div class="alert alert-danger">
+                        <strong>Erreurs :</strong>
+                        <ul style="margin-top:8px;padding-left:20px;">
+                            <?php foreach ($form_errors as $e): ?>
+                                <li><?= sanitize($e) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
+
+                <form method="POST" action="?page=modifier_profil">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="nom">Nom</label>
+                            <input type="text" id="nom" class="form-control" value="<?= sanitize($user['nom']) ?>" disabled>
+                            <span class="form-hint">Contactez l'administration pour modifier votre nom.</span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="prenom">Prénom</label>
+                            <input type="text" id="prenom" class="form-control" value="<?= sanitize($user['prenom']) ?>" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">Adresse email</label>
+                        <input type="email" id="email" class="form-control" value="<?= sanitize($user['email']) ?>" disabled>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="telephone">Téléphone <span class="required">*</span></label>
+                            <input type="tel" id="telephone" name="telephone" class="form-control" value="<?= sanitize($_POST['telephone'] ?? $user['telephone']) ?>" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="nationalite">Nationalité</label>
+                            <input type="text" id="nationalite" class="form-control" value="<?= sanitize($user['nationalite']) ?>" disabled>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="adresse">Adresse complète</label>
+                        <textarea id="adresse" name="adresse" class="form-control" rows="3"><?= sanitize($_POST['adresse'] ?? $user['adresse']) ?></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">💾 Enregistrer les modifications</button>
+                        <a href="?page=profil" class="btn btn-outline">Annuler</a>
+                    </div>
+                </form>
             </div>
         </div>
 
