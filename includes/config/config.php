@@ -21,7 +21,7 @@ if (session_status() === PHP_SESSION_NONE) {
 // --- Constantes de l'application ---
 define('APP_NAME',    'Tirage Hajj');
 define('APP_VERSION', '1.0.0');
-define('BASE_URL',    'http://localhost/hajj_tirage');  // À adapter
+define('BASE_URL',    'http://localhost:8000');  // À adapter
 
 // --- Règles métier ---
 define('AGE_MINIMUM',           18);   // Âge minimum pour s'inscrire

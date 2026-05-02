@@ -11,7 +11,7 @@ include __DIR__ . '/includes/header.php';
     <h1 class="section-title" style="text-align:left;margin-bottom:36px;">Informations & Règles du Tirage</h1>
 
     <div class="info-section">
-        <h2>📋 Conditions de participation</h2>
+        <h2>Conditions de participation</h2>
         <ul class="info-list">
             <li>Être âgé(e) d'au moins <strong>18 ans</strong> à la date d'inscription.</li>
             <li>Posséder un compte <strong>validé par l'administration</strong>.</li>
@@ -22,7 +22,7 @@ include __DIR__ . '/includes/header.php';
     </div>
 
     <div class="info-section">
-        <h2>⚖️ Système d'équité — Entrées multiples</h2>
+        <h2>Système d'équité — Entrées multiples</h2>
         <p>Pour garantir une équité maximale, les candidats non sélectionnés bénéficient d'un avantage cumulatif :</p>
         <ul class="info-list">
             <li>Chaque candidat commence avec <strong>1 entrée</strong> dans l'urne du tirage.</li>
@@ -33,7 +33,7 @@ include __DIR__ . '/includes/header.php';
     </div>
 
     <div class="info-section">
-        <h2>⏳ Exclusion temporaire des gagnants</h2>
+        <h2>Exclusion temporaire des gagnants</h2>
         <ul class="info-list">
             <li>Tout candidat sélectionné est <strong>exclu des <?= TIRAGES_EXCLUSION ?> prochains tirages</strong>.</li>
             <li>Cette règle s'applique automatiquement — aucune action manuelle n'est nécessaire.</li>
@@ -42,7 +42,7 @@ include __DIR__ . '/includes/header.php';
     </div>
 
     <div class="info-section">
-        <h2>🔄 Déroulement du tirage</h2>
+        <h2>Déroulement du tirage</h2>
         <ul class="info-list">
             <li>Le tirage est effectué électroniquement par l'administration à la date prévue.</li>
             <li>L'algorithme génère une liste pondérée selon le nombre d'entrées de chaque participant.</li>
@@ -53,7 +53,7 @@ include __DIR__ . '/includes/header.php';
     </div>
 
     <div class="info-section">
-        <h2>📅 Calendrier type</h2>
+        <h2>Calendrier type</h2>
         <div class="table-responsive">
             <table>
                 <thead>
@@ -70,7 +70,7 @@ include __DIR__ . '/includes/header.php';
     </div>
 
     <div class="info-section">
-        <h2>❓ Questions fréquentes</h2>
+        <h2>Questions fréquentes</h2>
 
         <div style="margin-bottom:16px;">
             <strong>Puis-je m'inscrire plusieurs fois au même tirage ?</strong>

@@ -9,7 +9,10 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-col">
-                <h3 class="footer-title"><span class="brand-icon">☪</span> <?= APP_NAME ?></h3>
+                <h3 class="footer-title" style="display: flex; align-items: center; gap: 10px;">
+                    <img src="<?= BASE_URL ?>/public/img/logo minstere.jpg" alt="Ministère" style="height: 30px; width: 30px; object-fit: cover; border-radius: 50%;">
+                    <?= APP_NAME ?>
+                </h3>
                 <p>Plateforme officielle de gestion du tirage au sort pour le pèlerinage Hajj.</p>
             </div>
             <div class="footer-col">

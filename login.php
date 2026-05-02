@@ -101,7 +101,6 @@ include __DIR__ . '/includes/header.php';
 <div class="auth-page">
     <div class="auth-card">
         <div class="auth-card-header">
-            <div class="auth-icon">🔐</div>
             <h1>Connexion</h1>
             <p>Accédez à votre espace personnel</p>
         </div>
@@ -138,12 +137,6 @@ include __DIR__ . '/includes/header.php';
                 Pas encore de compte ? <a href="<?= BASE_URL ?>/register.php">S'inscrire</a>
             </div>
 
-            <?php /* Aide de débogage en développement */ ?>
-            <div class="alert alert-info" style="margin-top:20px;font-size:0.85rem;">
-                <strong>Compte admin par défaut :</strong><br>
-                Email : admin@hajj-tirage.dz<br>
-                Mot de passe : Admin@123
-            </div>
         </div>
     </div>
 </div>

@@ -153,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirmer_tirage'])) 
             if ($est_gagnant) {
                 ajouter_notification(
                     (int)$inscrit['user_id'],
-                    "🏆 Félicitations ! Vous avez été sélectionné !",
+                    "Félicitations ! Vous avez été sélectionné !",
                     "Vous avez été sélectionné(e) à la position #" . ($position_g + 1)
                     . " lors du tirage \"" . $tirage['titre'] . "\". "
                     . "L'administration vous contactera prochainement.",
@@ -220,7 +220,7 @@ include __DIR__ . '/../includes/header.php';
         <?php if (!empty($resultats_tirage)): ?>
         <div class="card">
             <div class="card-header" style="background:linear-gradient(135deg,#1a6b3a,#27ae60);">
-                <h2 style="color:#FFD700;">🏆 Tirage effectué avec succès !</h2>
+                <h2 style="color:#FFD700;">Tirage effectué avec succès !</h2>
             </div>
             <div class="card-body">
                 <div class="alert alert-success">
@@ -239,11 +239,7 @@ include __DIR__ . '/../includes/header.php';
                             <h4><?= sanitize($g['prenom'] . ' ' . $g['nom']) ?></h4>
                             <span><?= sanitize($g['email']) ?> — <?= sanitize($g['nationalite']) ?></span>
                         </div>
-                        <?php if ($g['position'] <= 3): ?>
-                            <span style="margin-left:auto;font-size:1.8rem;">
-                                <?= $g['position']==1?'🥇':($g['position']==2?'🥈':'🥉') ?>
-                            </span>
-                        <?php endif; ?>
+
                     </div>
                     <?php endforeach; ?>
                 </div>
@@ -285,7 +281,7 @@ include __DIR__ . '/../includes/header.php';
                     </div>
                     <?php endforeach; ?>
                 </div>
-                <a href="tirages.php" class="btn btn-outline mt-2">← Retour</a>
+                <a href="tirages.php" class="btn btn-outline mt-2">Retour</a>
             </div>
         </div>
 
@@ -293,13 +289,13 @@ include __DIR__ . '/../includes/header.php';
         <?php else: ?>
         <div class="card">
             <div class="card-header">
-                <h2>✦ Lancer le tirage — <?= sanitize($tirage['titre']) ?></h2>
+                <h2>Lancer le tirage — <?= sanitize($tirage['titre']) ?></h2>
             </div>
             <div class="card-body">
 
                 <?php if ($tirage['statut'] !== 'cloture'): ?>
                     <div class="alert alert-warning">
-                        ⚠️ Ce tirage est en statut "<strong><?= $tirage['statut'] ?></strong>".
+                        Ce tirage est en statut "<strong><?= $tirage['statut'] ?></strong>".
                         Il doit être <strong>clôturé</strong> pour être lancé.
                         <?php if ($tirage['statut'] === 'ouvert'): ?>
                             <br><a href="tirages.php?action=changer_statut&id=<?= $tid ?>"
@@ -334,7 +330,7 @@ include __DIR__ . '/../includes/header.php';
 
                 <!-- Explication de l'algorithme -->
                 <div class="alert alert-info" style="margin-bottom:24px;">
-                    <strong>ℹ️ Comment fonctionne le tirage ?</strong><br>
+                    <strong>Comment fonctionne le tirage ?</strong><br>
                     Une urne virtuelle est construite avec <strong><?= $total_entrees ?> boules</strong> au total.
                     Chaque participant y a autant de boules que son nombre d'entrées.
                     Les boules sont mélangées aléatoirement, puis on tire
@@ -388,7 +384,7 @@ include __DIR__ . '/../includes/header.php';
 
                 <!-- Bouton de confirmation -->
                 <div class="alert alert-danger" style="margin-bottom:16px;">
-                    <strong>⚠️ Attention !</strong> Cette action est <strong>irréversible</strong>.
+                    <strong>Attention !</strong> Cette action est <strong>irréversible</strong>.
                     Une fois lancé, le tirage ne peut pas être annulé.
                     Vérifiez bien la liste des participants avant de continuer.
                 </div>
@@ -398,7 +394,7 @@ include __DIR__ . '/../includes/header.php';
                         <button type="submit" name="confirmer_tirage" value="1"
                                 class="btn btn-success btn-lg"
                                 onclick="return confirm('CONFIRMATION FINALE\\n\\nLancer le tirage \\'<?= addslashes($tirage['titre']) ?>\\' maintenant ?\\n\\n<?= $nb_inscrits ?> participants — <?= $tirage['nb_gagnants'] ?> place(s)\\n\\nCette action est IRRÉVERSIBLE.')">
-                            ✦ Lancer le tirage maintenant
+                            Lancer le tirage maintenant
                         </button>
                         <a href="tirages.php" class="btn btn-outline">Annuler</a>
                     </div>

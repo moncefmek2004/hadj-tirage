@@ -25,12 +25,12 @@ include __DIR__ . '/../includes/header.php';
 
     <div class="admin-content">
         <div class="card">
-            <div class="card-header"><h2>🏆 Résultats de tous les tirages</h2></div>
+            <div class="card-header"><h2>Résultats de tous les tirages</h2></div>
             <div class="card-body">
 
                 <?php if (empty($tirages)): ?>
                     <div class="empty-state">
-                        <div class="empty-icon">🏆</div>
+                        <div class="empty-icon">!</div>
                         <h3>Aucun tirage effectué</h3>
                     </div>
                 <?php else: ?>
@@ -80,7 +80,7 @@ include __DIR__ . '/../includes/header.php';
                                             <tr>
                                                 <td>
                                                     <strong style="color:var(--primary-fonce);">
-                                                        <?= $g['position'] == 1 ? '🥇' : ($g['position'] == 2 ? '🥈' : ($g['position'] == 3 ? '🥉' : '#')) ?>
+                                                        #
                                                         <?= $g['position'] ?>
                                                     </strong>
                                                 </td>
@@ -105,7 +105,7 @@ include __DIR__ . '/../includes/header.php';
                             $stats_t = $stmt2->fetch();
                             ?>
                             <p style="font-size:0.82rem;color:var(--gray-600);margin-top:12px;">
-                                📊 <?= $stats_t['nb_participants'] ?> participants —
+                                <?= $stats_t['nb_participants'] ?> participants —
                                 <?= $stats_t['total_entrees'] ?> entrées totales dans l'urne —
                                 Taux de sélection :
                                 <?= $stats_t['nb_participants'] > 0

@@ -114,7 +114,7 @@ include __DIR__ . '/../includes/header.php';
                                         <a href="tirage_lancer.php?id=<?= $t['id'] ?>"
                                             class="btn btn-primary btn-sm"
                                             data-confirm="Lancer le tirage maintenant ? Cette action est irréversible.">
-                                            ✦ Lancer
+                                            Lancer
                                         </a>
                                     <?php endif; ?>
                                 </td>
@@ -156,7 +156,7 @@ include __DIR__ . '/../includes/header.php';
                     </table>
                 </div>
                 <div style="text-align:right;margin-top:16px;">
-                    <a href="utilisateurs.php" class="btn btn-outline btn-sm">Voir tous les utilisateurs →</a>
+                    <a href="utilisateurs.php" class="btn btn-outline btn-sm">Voir tous les utilisateurs</a>
                 </div>
 
             </div>

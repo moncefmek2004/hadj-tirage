@@ -228,16 +228,16 @@ $initiales = strtoupper(substr($user['prenom'], 0, 1) . substr($user['nom'], 0, 
 
         <nav class="sidebar-nav">
             <a href="?page=profil" class="<?= $current_page === 'profil' ? 'active' : '' ?>">
-                👤 Mon Profil
+                Mon Profil
             </a>
             <a href="?page=inscription" class="<?= $current_page === 'inscription' ? 'active' : '' ?>">
-                📝 Participer au tirage
+                Participer au tirage
             </a>
             <a href="?page=historique" class="<?= $current_page === 'historique' ? 'active' : '' ?>">
-                📋 Mes participations
+                Mes participations
             </a>
             <a href="?page=notifications" class="<?= $current_page === 'notifications' ? 'active' : '' ?>">
-                🔔 Notifications
+                Notifications
                 <?php
                 $nb_non_lues = compter_notifications_non_lues($user_id);
                 if ($nb_non_lues > 0): ?>
@@ -297,7 +297,7 @@ $initiales = strtoupper(substr($user['prenom'], 0, 1) . substr($user['nom'], 0, 
                     <?php endforeach; ?>
                 </table>
                 <div style="margin-top: 24px; text-align: right;">
-                    <a href="?page=modifier_profil" class="btn btn-outline">✏️ Modifier mon profil</a>
+                    <a href="?page=modifier_profil" class="btn btn-outline">Modifier mon profil</a>
                 </div>
             </div>
         </div>
@@ -355,7 +355,7 @@ $initiales = strtoupper(substr($user['prenom'], 0, 1) . substr($user['nom'], 0, 
                     </div>
 
                     <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-primary">💾 Enregistrer les modifications</button>
+                        <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
                         <a href="?page=profil" class="btn btn-outline">Annuler</a>
                     </div>
                 </form>
@@ -383,7 +383,7 @@ $initiales = strtoupper(substr($user['prenom'], 0, 1) . substr($user['nom'], 0, 
 
                     <?php if ($deja_inscrit): ?>
                         <div class="alert alert-success">
-                            ✅ Vous êtes déjà inscrit à ce tirage avec
+                            Vous êtes déjà inscrit à ce tirage avec
                             <strong>
                                 <?php
                                 $stmt = $db->prepare("SELECT nb_entrees FROM inscriptions WHERE user_id = :uid AND tirage_id = :tid");
@@ -403,14 +403,14 @@ $initiales = strtoupper(substr($user['prenom'], 0, 1) . substr($user['nom'], 0, 
                             <input type="hidden" name="tirage_id" value="<?= $tirage_actuel['id'] ?>">
                             <button type="submit" class="btn btn-primary btn-lg"
                                     onclick="return confirm('Confirmer votre inscription au tirage ?')">
-                                ✦ Confirmer mon inscription
+                                Confirmer mon inscription
                             </button>
                         </form>
                     <?php endif; ?>
 
                 <?php else: ?>
                     <div class="empty-state">
-                        <div class="empty-icon">🕌</div>
+                        <div class="empty-icon">!</div>
                         <h3>Aucun tirage en cours</h3>
                         <p>Les inscriptions ne sont pas ouvertes pour le moment. Revenez plus tard.</p>
                     </div>
@@ -428,7 +428,7 @@ $initiales = strtoupper(substr($user['prenom'], 0, 1) . substr($user['nom'], 0, 
             <div class="card-body">
                 <?php if (empty($inscriptions)): ?>
                     <div class="empty-state">
-                        <div class="empty-icon">📋</div>
+                        <div class="empty-icon">!</div>
                         <h3>Aucune participation</h3>
                         <p>Vous n'avez pas encore participé à un tirage.</p>
                         <a href="?page=inscription" class="btn btn-primary mt-2">Participer maintenant</a>
@@ -453,7 +453,7 @@ $initiales = strtoupper(substr($user['prenom'], 0, 1) . substr($user['nom'], 0, 
                                     <td>
                                         <?php if ($ins['tirage_statut'] === 'termine'): ?>
                                             <?php if ($ins['position_gagnant']): ?>
-                                                <span class="status-badge status-succes">🏆 Gagnant #<?= $ins['position_gagnant'] ?></span>
+                                                <span class="status-badge status-succes">Gagnant #<?= $ins['position_gagnant'] ?></span>
                                             <?php else: ?>
                                                 <span class="status-badge status-en_attente">Non sélectionné</span>
                                             <?php endif; ?>
@@ -479,15 +479,15 @@ $initiales = strtoupper(substr($user['prenom'], 0, 1) . substr($user['nom'], 0, 
             <div class="card-body">
                 <?php if (empty($notifications)): ?>
                     <div class="empty-state">
-                        <div class="empty-icon">🔔</div>
+                        <div class="empty-icon">!</div>
                         <h3>Aucune notification</h3>
                     </div>
                 <?php else: ?>
                     <?php
-                    $icons = ['succes' => '✅', 'info' => 'ℹ️', 'erreur' => '❌', 'alerte' => '⚠️'];
+                    $icons = ['succes' => '[✓]', 'info' => '[i]', 'erreur' => '[!]', 'alerte' => '[!]'];
                     foreach ($notifications as $notif): ?>
                     <div class="notification-item <?= $notif['est_lu'] ? '' : 'non-lu' ?> <?= $notif['type'] ?>">
-                        <div class="notif-icon"><?= $icons[$notif['type']] ?? 'ℹ️' ?></div>
+                        <div class="notif-icon"><?= $icons[$notif['type']] ?? '[i]' ?></div>
                         <div>
                             <div class="notif-titre"><?= sanitize($notif['titre']) ?></div>
                             <div class="notif-msg"><?= sanitize($notif['message']) ?></div>

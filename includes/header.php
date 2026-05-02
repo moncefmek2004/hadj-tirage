@@ -35,8 +35,8 @@ if (is_logged_in()) {
 <header class="header">
     <nav class="navbar">
         <div class="nav-brand">
-            <a href="<?= BASE_URL ?>/index.php">
-                <span class="brand-icon">☪</span>
+            <a href="<?= BASE_URL ?>/index.php" style="display: flex; align-items: center; gap: 10px;">
+                <img src="<?= BASE_URL ?>/public/img/logo minstere.jpg" alt="Ministère" style="height: 40px; width: 40px; object-fit: cover; border-radius: 50%;">
                 <span class="brand-text"><?= APP_NAME ?></span>
             </a>
         </div>

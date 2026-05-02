@@ -160,7 +160,6 @@ include __DIR__ . '/includes/header.php';
 <div class="auth-page">
     <div class="auth-card" style="max-width:600px">
         <div class="auth-card-header">
-            <div class="auth-icon">📝</div>
             <h1>Créer un compte</h1>
             <p>Rejoignez la plateforme du tirage Hajj</p>
         </div>

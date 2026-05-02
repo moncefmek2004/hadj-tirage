@@ -150,7 +150,7 @@ include __DIR__ . '/../includes/header.php';
         <!-- ==================== FORMULAIRE TIRAGE ==================== -->
         <div class="card">
             <div class="card-header">
-                <h2><?= $action === 'creer' ? '➕ Créer un tirage' : '✏️ Modifier le tirage' ?></h2>
+                <h2><?= $action === 'creer' ? 'Créer un tirage' : 'Modifier le tirage' ?></h2>
             </div>
             <div class="card-body">
 
@@ -213,7 +213,7 @@ include __DIR__ . '/../includes/header.php';
 
                     <div class="d-flex gap-2">
                         <button type="submit" class="btn btn-primary">
-                            <?= $action === 'creer' ? '➕ Créer le tirage' : '💾 Enregistrer' ?>
+                            <?= $action === 'creer' ? 'Créer le tirage' : 'Enregistrer' ?>
                         </button>
                         <a href="tirages.php" class="btn btn-outline">Annuler</a>
                     </div>
@@ -226,13 +226,13 @@ include __DIR__ . '/../includes/header.php';
         <div class="card">
             <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
                 <h2>Gestion des tirages</h2>
-                <a href="?action=creer" class="btn btn-primary btn-sm">➕ Nouveau tirage</a>
+                <a href="?action=creer" class="btn btn-primary btn-sm">Nouveau tirage</a>
             </div>
             <div class="card-body">
 
                 <?php if (empty($tirages)): ?>
                     <div class="empty-state">
-                        <div class="empty-icon">🎯</div>
+                        <div class="empty-icon">!</div>
                         <h3>Aucun tirage créé</h3>
                         <a href="?action=creer" class="btn btn-primary mt-2">Créer le premier tirage</a>
                     </div>
@@ -257,25 +257,25 @@ include __DIR__ . '/../includes/header.php';
                                     <td><?= $t['nb_inscrits'] ?> / <?= $t['nb_gagnants'] ?></td>
                                     <td style="font-size:0.82rem;">
                                         <?= date('d/m/Y', strtotime($t['date_debut_inscription'])) ?>
-                                        →
+                                        -
                                         <?= date('d/m/Y', strtotime($t['date_fin_inscription'])) ?>
                                     </td>
                                     <td><?= date('d/m/Y', strtotime($t['date_tirage'])) ?></td>
                                     <td style="white-space:nowrap;">
                                         <?php if ($t['statut'] !== 'termine'): ?>
-                                            <a href="?action=modifier&id=<?= $t['id'] ?>" class="btn btn-outline btn-sm">✏️</a>
+                                            <a href="?action=modifier&id=<?= $t['id'] ?>" class="btn btn-outline btn-sm">Modifier</a>
                                         <?php endif; ?>
                                         <?php if (in_array($t['statut'], ['planifie','ouvert'])): ?>
                                             <a href="?action=changer_statut&id=<?= $t['id'] ?>"
                                                class="btn btn-primary btn-sm"
                                                data-confirm="Changer le statut vers '<?= $t['statut'] === 'planifie' ? 'ouvert' : 'clôturé' ?>' ?">
-                                                <?= $t['statut'] === 'planifie' ? '▶ Ouvrir' : '⏹ Clôturer' ?>
+                                                <?= $t['statut'] === 'planifie' ? 'Ouvrir' : 'Clôturer' ?>
                                             </a>
                                         <?php endif; ?>
                                         <?php if ($t['statut'] === 'cloture'): ?>
                                             <a href="tirage_lancer.php?id=<?= $t['id'] ?>"
                                                class="btn btn-success btn-sm"
-                                               data-confirm="Lancer le tirage maintenant ?">✦ Lancer</a>
+                                               data-confirm="Lancer le tirage maintenant ?">Lancer</a>
                                         <?php endif; ?>
                                     </td>
                                 </tr>

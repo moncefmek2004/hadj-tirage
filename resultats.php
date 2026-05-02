@@ -33,7 +33,7 @@ include __DIR__ . '/includes/header.php';
 
     <?php if (empty($tirages)): ?>
         <div class="empty-state">
-            <div class="empty-icon">🕌</div>
+            <div class="empty-icon">!</div>
             <h3>Aucun résultat disponible</h3>
             <p>Les résultats seront publiés après chaque tirage.</p>
         </div>
@@ -82,8 +82,8 @@ include __DIR__ . '/includes/header.php';
                             <span><?= sanitize($g['nationalite']) ?></span>
                         </div>
                         <?php if ($g['position'] <= 3): ?>
-                            <span style="margin-left:auto;font-size:1.5rem;">
-                                <?= $g['position'] === 1 ? '🥇' : ($g['position'] === 2 ? '🥈' : '🥉') ?>
+                            <span style="margin-left:auto;font-size:1.5rem;font-weight:bold;color:var(--primary);">
+                                #<?= $g['position'] ?>
                             </span>
                         <?php endif; ?>
                     </div>

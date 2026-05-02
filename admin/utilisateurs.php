@@ -118,7 +118,7 @@ include __DIR__ . '/../includes/header.php';
         <div class="card">
             <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
                 <h2><?= sanitize($user_detail['prenom'] . ' ' . $user_detail['nom']) ?></h2>
-                <a href="utilisateurs.php" class="btn btn-secondary btn-sm">← Retour</a>
+                <a href="utilisateurs.php" class="btn btn-secondary btn-sm">Retour</a>
             </div>
             <div class="card-body">
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
@@ -148,22 +148,22 @@ include __DIR__ . '/../includes/header.php';
                             <?php if ($user_detail['statut'] === 'en_attente'): ?>
                                 <a href="?action=valider&id=<?= $user_detail['id'] ?>"
                                    class="btn btn-success"
-                                   data-confirm="Valider ce compte ?">✅ Valider le compte</a>
+                                   data-confirm="Valider ce compte ?">Valider le compte</a>
                             <?php endif; ?>
                             <?php if ($user_detail['statut'] === 'actif'): ?>
                                 <a href="?action=bloquer&id=<?= $user_detail['id'] ?>"
                                    class="btn btn-danger"
-                                   data-confirm="Bloquer ce compte ?">🚫 Bloquer le compte</a>
+                                   data-confirm="Bloquer ce compte ?">Bloquer le compte</a>
                             <?php endif; ?>
                             <?php if ($user_detail['statut'] === 'bloque'): ?>
                                 <a href="?action=debloquer&id=<?= $user_detail['id'] ?>"
                                    class="btn btn-success"
-                                   data-confirm="Débloquer ce compte ?">✅ Débloquer</a>
+                                   data-confirm="Débloquer ce compte ?">Débloquer</a>
                             <?php endif; ?>
                             <?php if ($user_detail['statut'] !== 'supprime'): ?>
                                 <a href="?action=supprimer&id=<?= $user_detail['id'] ?>"
                                    class="btn btn-danger"
-                                   data-confirm="Supprimer définitivement ce compte ? Cette action est irréversible.">🗑️ Supprimer</a>
+                                   data-confirm="Supprimer définitivement ce compte ? Cette action est irréversible.">Supprimer</a>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -187,7 +187,7 @@ include __DIR__ . '/../includes/header.php';
                                     <td>
                                         <?php if ($h['tirage_statut'] === 'termine'): ?>
                                             <?php if ($h['position_gagnant']): ?>
-                                                <span class="status-badge status-succes">🏆 #<?= $h['position_gagnant'] ?></span>
+                                                <span class="status-badge status-succes">#<?= $h['position_gagnant'] ?></span>
                                             <?php else: ?>
                                                 <span class="status-badge status-en_attente">Non sélectionné</span>
                                             <?php endif; ?>
@@ -231,7 +231,7 @@ include __DIR__ . '/../includes/header.php';
                 </form>
 
                 <?php if (empty($utilisateurs)): ?>
-                    <div class="empty-state"><div class="empty-icon">👥</div><h3>Aucun utilisateur trouvé</h3></div>
+                    <div class="empty-state"><div class="empty-icon">!</div><h3>Aucun utilisateur trouvé</h3></div>
                 <?php else: ?>
                     <div class="table-responsive">
                         <table>
@@ -259,15 +259,15 @@ include __DIR__ . '/../includes/header.php';
                                         <a href="?action=voir&id=<?= $u['id'] ?>" class="btn btn-outline btn-sm">Voir</a>
                                         <?php if ($u['statut'] === 'en_attente'): ?>
                                             <a href="?action=valider&id=<?= $u['id'] ?>" class="btn btn-success btn-sm"
-                                               data-confirm="Valider ce compte ?">✅</a>
+                                               data-confirm="Valider ce compte ?">Valider</a>
                                         <?php endif; ?>
                                         <?php if ($u['statut'] === 'actif'): ?>
                                             <a href="?action=bloquer&id=<?= $u['id'] ?>" class="btn btn-danger btn-sm"
-                                               data-confirm="Bloquer ce compte ?">🚫</a>
+                                               data-confirm="Bloquer ce compte ?">Bloquer</a>
                                         <?php endif; ?>
                                         <?php if ($u['statut'] === 'bloque'): ?>
                                             <a href="?action=debloquer&id=<?= $u['id'] ?>" class="btn btn-success btn-sm"
-                                               data-confirm="Débloquer ?">↺</a>
+                                               data-confirm="Débloquer ?">Débloquer</a>
                                         <?php endif; ?>
                                     </td>
                                 </tr>
